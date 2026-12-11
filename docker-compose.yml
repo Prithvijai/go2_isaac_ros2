@@ -1,0 +1,33 @@
+services:
+  ros2_dev:
+    build:
+      context: .devcontainer
+      args:
+        USERNAME: ubuntu
+    image: go2_isaac_ros2:jazzy
+    container_name: go2_isaac_ros2
+    user: ubuntu
+    working_dir: /home/ubuntu/ros2_ws
+    network_mode: host
+    ipc: host
+    environment:
+      DISPLAY: ${DISPLAY}
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      # Hybrid laptop (AMD iGPU + NVIDIA): render OpenGL (RViz/Gazebo) on the NVIDIA GPU
+      __NV_PRIME_RENDER_OFFLOAD: "1"
+      __GLX_VENDOR_LIBRARY_NAME: nvidia
+      ROS_DOMAIN_ID: "0"
+    volumes:
+      - .:/home/ubuntu/ros2_ws
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Keep the container running so you can exec into it
+    command: sleep infinity
