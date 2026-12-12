@@ -4,7 +4,7 @@
   <name>go2_description</name>
   <version>0.1.0</version>
   <description>URDF and meshes for the Unitree Go2 quadruped (ported to ROS 2 from unitreerobotics/unitree_ros).</description>
-  <maintainer email="you@example.com">Prithvijai</maintainer>
+  <maintainer email="you@example.com">example</maintainer>
   <license>BSD-3-Clause</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
