@@ -12,6 +12,9 @@ from launch.actions import DeclareLaunchArgument
 from launch.actions import AppendEnvironmentVariable
 from launch.conditions import IfCondition
 
+import xacro
+from ament_index_python.packages import get_package_prefix
+
 
 def generate_launch_description():
     
@@ -19,12 +22,13 @@ def generate_launch_description():
     world_path = os.path.join(pkg_path, 'worlds', 'empty.sdf')
     go2_description_path = get_package_share_directory('go2_description')
     rviz_path = os.path.join(go2_description_path, 'rviz', 'display.rviz')
-    urdf_path = os.path.join(go2_description_path, 'urdf', 'go2.urdf')  
+    urdf_path = os.path.join(pkg_path, 'urdf', 'go2.urdf.xacro')  
 
     mesh_path = AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.dirname(go2_description_path))
+    plugin_path = AppendEnvironmentVariable('GZ_SIM_SYSTEM_PLUGIN_PATH',
+                                            os.path.join(get_package_prefix('go2_sim'), 'lib'))
 
-    with open(urdf_path, 'r') as f:
-        robot_description = f.read()
+    robot_description = xacro.process_file(urdf_path).toxml()
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     rviz = LaunchConfiguration('rviz')
@@ -41,7 +45,7 @@ def generate_launch_description():
             os.path.join(get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')
         ),
             launch_arguments={
-                'gz_args': f'-r {world_path}',
+                'gz_args': f'-r -v 3 {world_path}',
                 'on_exit_shutdown': 'true'}.items()
         
     )
@@ -76,6 +80,7 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true',
                               description='Whether to start RViz'),
         mesh_path,
+        plugin_path,
         robot_state_publisher,
         gazebo_launch,
         spawn_robot,

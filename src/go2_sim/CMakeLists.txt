@@ -7,9 +7,21 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(gz_sim_vendor REQUIRED)
+find_package(gz-sim REQUIRED)
+find_package(gz_plugin_vendor REQUIRED)
+find_package(gz-plugin REQUIRED COMPONENTS register)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
+
+add_library(go2_gz_bridge SHARED src/go2_gz_bridge.cpp)
+target_compile_features(go2_gz_bridge PUBLIC cxx_std_17)
+target_include_directories(go2_gz_bridge PRIVATE include)
+target_link_libraries(go2_gz_bridge PRIVATE
+  gz-sim::gz-sim
+  gz-plugin::register
+)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -23,8 +35,13 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+
+install(TARGETS go2_gz_bridge
+  LIBRARY DESTINATION lib
+)
+
 install (
-  DIRECTORY launch worlds
+  DIRECTORY launch worlds urdf
   DESTINATION share/${PROJECT_NAME}
   )
 
