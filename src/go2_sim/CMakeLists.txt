@@ -11,6 +11,9 @@ find_package(gz_sim_vendor REQUIRED)
 find_package(gz-sim REQUIRED)
 find_package(gz_plugin_vendor REQUIRED)
 find_package(gz-plugin REQUIRED COMPONENTS register)
+find_package(rclcpp REQUIRED)
+find_package(go2_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
@@ -21,6 +24,9 @@ target_include_directories(go2_gz_bridge PRIVATE include)
 target_link_libraries(go2_gz_bridge PRIVATE
   gz-sim::gz-sim
   gz-plugin::register
+  rclcpp::rclcpp
+  ${go2_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
 )
 
 if(BUILD_TESTING)

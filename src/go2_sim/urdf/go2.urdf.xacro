@@ -3,6 +3,13 @@
   <xacro:include filename="$(find go2_description)/urdf/go2.urdf"/>
 
   <gazebo>
-    <plugin filename="go2_gz_bridge" name="go2_sim::Go2GzBridge"/>
+    <plugin filename="go2_gz_bridge" name="go2_sim::Go2GzBridge">
+      <state_rate>500</state_rate>              <!-- [Hz] /lowstate -->
+      <joint_state_rate>100</joint_state_rate>  <!-- [Hz] /joint_states, for RViz -->
+      <cmd_timeout>0.1</cmd_timeout>            <!-- [s] no /lowcmd for this long: damping mode -->
+      <damping_kd>1.0</damping_kd>              <!-- [Nm*s/rad] gain in damping mode -->
+      <!-- [rad] joint angles at spawn, motor order FR, FL, RR, RL x (hip, thigh, calf) -->
+      <initial_q>0 0.67 -1.3  0 0.67 -1.3  0 0.67 -1.3  0 0.67 -1.3</initial_q>
+    </plugin>
   </gazebo>
 </robot>

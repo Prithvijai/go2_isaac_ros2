@@ -20,6 +20,9 @@
 
   <depend>gz_sim_vendor</depend>
   <depend>gz_plugin_vendor</depend>
+  <depend>rclcpp</depend>
+  <depend>go2_msgs</depend>
+  <depend>sensor_msgs</depend>
   <exec_depend>xacro</exec_depend>  
 
   <export>
